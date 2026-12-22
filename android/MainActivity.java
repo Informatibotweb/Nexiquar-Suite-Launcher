@@ -9,10 +9,18 @@ public class MainActivity extends Activity {
   new App("NexiDeck Mini","Presentazioni","nexideck","NexiDeck","app.nexiquar.nexideck.mini","https://nexicloud.netlify.app/nexioffice.html",".*Mini.*Android\\.apk"),
   new App("NexiGrid Mini","Fogli","nexigrid","NexiGrid","app.nexiquar.nexigrid.mini","https://nexicloud.netlify.app/nexioffice.html",".*Mini.*Android\\.apk"),
   new App("NexiPDF Mini","PDF","nexipdf","NexiPDF","app.nexiquar.nexipdf.mini","https://nexicloud.netlify.app/nexioffice.html",".*Mini.*Android\\.apk"),
-  new App("Quar AI","AI Nexiquar","quar","","","https://quar-ai.netlify.app",""),
-  new App("NexiAgent","AI ufficiale","agent","","","https://nexiagent-chat.netlify.app",""),
-  new App("Orbli","Social","orbli","","","https://orbli.netlify.app",""),
-  new App("LinkLoopChat","Chat","linkloop","","","https://linkloopchat.netlify.app",""),
+  new App("Quar AI","AI Nexiquar","quar","Quar-AI-App","app.nexiquar.quar","https://quar-ai.netlify.app",".*Android\\.apk"),
+  new App("NexiAgent","AI ufficiale Nexiquar","agent","Nexiquar-Web-Apps","app.nexiquar.agentweb","https://nexiagent-chat.netlify.app","NexiAgent-.*Android\\.apk"),
+  new App("Orbli","Social Nexiquar","orbli","Nexiquar-Web-Apps","app.nexiquar.orbli","https://orbli.netlify.app","Orbli-.*Android\\.apk"),
+  new App("LinkLoopChat","Chat Nexiquar","linkloop","Nexiquar-Web-Apps","app.nexiquar.linkloop","https://linkloopchat.netlify.app","LinkLoopChat-.*Android\\.apk"),
+  new App("Nexiquar TV","TV e video Nexiquar","tv","Nexiquar-Web-Apps","app.nexiquar.tv","https://nexicloud.netlify.app/tv/","NexiquarTV-.*Android\\.apk"),
+  new App("NexiMusic","Musica Nexiquar","music","Nexiquar-Web-Apps","app.nexiquar.music","https://nexicloud.netlify.app/music/","NexiMusic-.*Android\\.apk"),
+  new App("NexiMail","Email Nexiquar","mail","Nexiquar-Web-Apps","app.nexiquar.mail","https://nexicloud.netlify.app/mail/","NexiMail-.*Android\\.apk"),
+  new App("NexiMaps","Mappe Nexiquar","maps","Nexiquar-Web-Apps","app.nexiquar.maps","https://nexicloud.netlify.app/maps/","NexiMaps-.*Android\\.apk"),
+  new App("NexiMeet","Videochiamate Nexiquar","meet","Nexiquar-Web-Apps","app.nexiquar.meet","https://nexicloud.netlify.app/meet/","NexiMeet-.*Android\\.apk"),
+  new App("NexiWeather","Meteo Nexiquar","weather","Nexiquar-Web-Apps","app.nexiquar.weather","https://nexicloud.netlify.app/weather/","NexiWeather-.*Android\\.apk"),
+  new App("NexiDev","Sviluppo Nexiquar","dev","Nexiquar-Web-Apps","app.nexiquar.dev","https://nexicloud.netlify.app/apps/dev/","NexiDev-.*Android\\.apk"),
+  new App("NexiDocs","Documenti Nexiquar","docs","Nexiquar-Web-Apps","app.nexiquar.docs","https://nexicloud.netlify.app/docs/","NexiDocs-.*Android\\.apk"),
   new App("Nexibot","Caccia alle Orbite","nexibot","Nexiquar-Launcher","app.nexiquar.launcher","https://nexibot-game.netlify.app",".*Android\\.apk")
  );
  TextView status; SharedPreferences prefs;
@@ -44,7 +52,7 @@ public class MainActivity extends Activity {
   if(!a.pkg().isEmpty()){Intent i=getPackageManager().getLaunchIntentForPackage(a.pkg());if(i!=null){startActivity(i);return;}}
   startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(a.web())));
  }
- String http(String url)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.0.1");try(var in=c.getInputStream()){return new String(in.readAllBytes());}}
+ String http(String url)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.1.0");try(var in=c.getInputStream()){return new String(in.readAllBytes());}}
  void install(App a,Button btn){btn.setEnabled(false);status.setText("Controllo GitHub "+a.name()+"…");
   new Thread(()->{try{
    String json=http("https://api.github.com/repos/Informatibotweb/"+a.repo()+"/releases/latest");
@@ -55,7 +63,7 @@ public class MainActivity extends Activity {
    File out=new File(getExternalFilesDir(null),name);
    final String fname=name;
    runOnUiThread(()->status.setText("Scarico "+fname+"…"));
-   HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.0.1");
+   HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.1.0");
    try(var in=c.getInputStream();var o=new FileOutputStream(out)){in.transferTo(o);}
    prefs.edit().putString(a.name(),tag).apply();
    Uri uri=Uri.parse("content://app.nexiquar.suite.files/"+Uri.encode(name));
