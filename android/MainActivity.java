@@ -51,7 +51,7 @@ public class MainActivity extends Activity {
   if(!a.pkg().isEmpty()){Intent i=getPackageManager().getLaunchIntentForPackage(a.pkg());if(i!=null){startActivity(i);return;}}
   startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(a.web())));
  }
- String http(String url)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.1.4");try(var in=c.getInputStream()){return new String(in.readAllBytes());}}
+ String http(String url)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.1.5");try(var in=c.getInputStream()){return new String(in.readAllBytes());}}
  void install(App a,Button btn){btn.setEnabled(false);status.setText("Controllo GitHub "+a.name()+"…");
   new Thread(()->{try{
    String tag="",name=null,url=null;
@@ -69,7 +69,7 @@ public class MainActivity extends Activity {
    File out=new File(getExternalFilesDir(null),name);
    final String fname=name;
    runOnUiThread(()->status.setText("Scarico "+fname+"…"));
-   HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.1.4");
+   HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.1.5");
    try(var in=c.getInputStream();var o=new FileOutputStream(out)){in.transferTo(o);}
    final String ftag=tag; prefs.edit().putString(a.name(),ftag).apply();
    Uri uri=Uri.parse("content://app.nexiquar.suite.files/"+Uri.encode(name));
