@@ -15,7 +15,6 @@ public class MainActivity extends Activity {
   new App("LinkLoopChat","Chat Nexiquar","linkloop","Nexiquar-Web-Apps","app.nexiquar.linkloop","https://linkloopchat.netlify.app","LinkLoopChat-.*Android\\.apk"),
   new App("Nexiquar TV","TV e video Nexiquar","tv","Nexiquar-Web-Apps","app.nexiquar.tv","https://nexicloud.netlify.app/tv/","NexiquarTV-.*Android\\.apk"),
   new App("NexiMusic","Musica Nexiquar","music","Nexiquar-Web-Apps","app.nexiquar.music","https://nexicloud.netlify.app/music/","NexiMusic-.*Android\\.apk"),
-  new App("NexiMail","Email Nexiquar","mail","Nexiquar-Web-Apps","app.nexiquar.mail","https://nexicloud.netlify.app/mail/","NexiMail-.*Android\\.apk"),
   new App("NexiMaps","Mappe Nexiquar","maps","Nexiquar-Web-Apps","app.nexiquar.maps","https://nexicloud.netlify.app/maps/","NexiMaps-.*Android\\.apk"),
   new App("NexiMeet","Videochiamate Nexiquar","meet","Nexiquar-Web-Apps","app.nexiquar.meet","https://nexicloud.netlify.app/meet/","NexiMeet-.*Android\\.apk"),
   new App("NexiWeather","Meteo Nexiquar","weather","Nexiquar-Web-Apps","app.nexiquar.weather","https://nexicloud.netlify.app/weather/","NexiWeather-.*Android\\.apk"),
