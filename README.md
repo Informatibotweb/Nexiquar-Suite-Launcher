@@ -4,7 +4,7 @@ Launcher nativo per **Linux, Android e Windows** con tutte le app Nexiquar Cloud
 
 ## App nel catalogo
 - Nexiquar Drive, NexiWord, NexiDeck, NexiGrid, NexiPDF: **Installa / Aggiorna / Apri** da GitHub Releases (`Informatibotweb/*`), pacchetto giusto per piattaforma (Linux `.deb`, Windows zip, Android APK Mini/Drive).
-- Quar AI, NexiCloud, NexiAgent, Orbli, LinkLoopChat: apertura web.
+- Quar AI, NexiAgent, Orbli, LinkLoopChat: apertura web. NexiCloud web non è nel catalogo: è duplicato dalle app installabili Drive/NexiOffice.
 - Nexibot: installazione launcher gioco da GitHub + sito.
 
 ## Funzioni
