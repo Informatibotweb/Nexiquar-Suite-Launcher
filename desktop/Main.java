@@ -1,7 +1,7 @@
 package app.nexiquar.suite;
 import javax.swing.*; import java.awt.*; import java.awt.event.*; import java.io.*; import java.net.*; import java.nio.file.*; import java.security.MessageDigest; import java.util.*; import java.util.List; import java.util.regex.*;
 public class Main {
- static final String VERSION="1.1.0";
+ static final String VERSION="1.1.1";
  record App(String name,String desc,String icon,String repo,String androidPkg,String linuxCmd,String web,String linuxPat,String winPat,String apkPat){}
  static final List<App> APPS=List.of(
   new App("Nexiquar Drive","File cifrati NexiCloud","drive","Nexiquar-Drive-App","app.nexiquar.drive","nexiquar-drive","https://nexicloud.netlify.app/drive",".*Linux.*\\.deb",".*Windows.*\\.zip",".*Android\\.apk"),
