@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
   status=new TextView(this);status.setText("Installa, aggiorna e apri le app Nexiquar");status.setTextColor(Color.WHITE);status.setPadding(0,dp(8),0,dp(14));root.addView(status);
   for(App a:APPS)root.addView(card(a));
   Button upd=new Button(this);upd.setText("⬆ Aggiorna Launcher");upd.setBackground(glass(90));upd.setTextColor(Color.WHITE);
-  upd.setOnClickListener(v->install(new App("Launcher","","launcher","Nexiquar-Suite-Launcher","","",".*Android\\.apk"),upd));root.addView(upd);
+  upd.setOnClickListener(v->install(new App("Launcher","","launcher","Nexiquar-Suite-Launcher","","","Nexiquar-Suite-Launcher-[0-9.]+-Android\\.apk"),upd));root.addView(upd);
   sv.addView(root);setContentView(sv);
  }
  View card(App a){
@@ -52,23 +52,30 @@ public class MainActivity extends Activity {
   if(!a.pkg().isEmpty()){Intent i=getPackageManager().getLaunchIntentForPackage(a.pkg());if(i!=null){startActivity(i);return;}}
   startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(a.web())));
  }
- String http(String url)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.1.1");try(var in=c.getInputStream()){return new String(in.readAllBytes());}}
+ String http(String url)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.1.2");try(var in=c.getInputStream()){return new String(in.readAllBytes());}}
  void install(App a,Button btn){btn.setEnabled(false);status.setText("Controllo GitHub "+a.name()+"…");
   new Thread(()->{try{
-   String json=http("https://api.github.com/repos/Informatibotweb/"+a.repo()+"/releases/latest");
-   Matcher tm=Pattern.compile("\"tag_name\"\\s*:\\s*\"([^\"]+)\"").matcher(json);String tag=tm.find()?tm.group(1):"";
-   Matcher m=Pattern.compile("\"name\"\\s*:\\s*\"([^\"]+)\".*?\"browser_download_url\"\\s*:\\s*\"([^\"]+)\"",Pattern.DOTALL).matcher(json);
-   String name=null,url=null;while(m.find()){if(m.group(1).matches(a.pat())){name=m.group(1);url=m.group(2);if(!name.contains("Mini-1.1"))break;}}
-   if(url==null)throw new IOException("APK non trovato");
+   String tag="",name=null,url=null;
+   try{
+    String json=http("https://api.github.com/repos/Informatibotweb/"+a.repo()+"/releases/latest");
+    Matcher tm=Pattern.compile("\"tag_name\"\\s*:\\s*\"([^\"]+)\"").matcher(json);tag=tm.find()?tm.group(1):"";
+    // Match the filename inside each asset download URL. Pairing the first
+    // "name" in the release JSON with the first URL paired the release title
+    // with the Android asset and then skipped it (APK non trovato).
+    Matcher m=Pattern.compile("\"browser_download_url\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    while(m.find()){String u=m.group(1).replace("\\/","/");String n=URLDecoder.decode(u.substring(u.lastIndexOf('/')+1),"UTF-8");if(n.matches(a.pat())){name=n;url=u;if(!name.contains("Mini-1.1"))break;}}
+   }catch(Exception ignored){}
+   if(url==null&&a.repo().equals("Nexiquar-Suite-Launcher")){name="Nexiquar-Suite-Launcher-Android.apk";url="https://github.com/Informatibotweb/Nexiquar-Suite-Launcher/releases/latest/download/"+name;tag="latest";}
+   if(url==null)throw new IOException("APK non trovato in "+a.repo());
    File out=new File(getExternalFilesDir(null),name);
    final String fname=name;
    runOnUiThread(()->status.setText("Scarico "+fname+"…"));
-   HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.1.1");
+   HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.1.2");
    try(var in=c.getInputStream();var o=new FileOutputStream(out)){in.transferTo(o);}
-   prefs.edit().putString(a.name(),tag).apply();
+   final String ftag=tag; prefs.edit().putString(a.name(),ftag).apply();
    Uri uri=Uri.parse("content://app.nexiquar.suite.files/"+Uri.encode(name));
    Intent i=new Intent(Intent.ACTION_VIEW);i.setDataAndType(uri,"application/vnd.android.package-archive");i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK);
-   runOnUiThread(()->{status.setText("Installa "+a.name()+" "+tag);btn.setEnabled(true);btn.setText("Aggiorna");startActivity(i);});
+   runOnUiThread(()->{status.setText("Installa "+a.name()+" "+ftag);btn.setEnabled(true);btn.setText("Aggiorna");startActivity(i);});
   }catch(Exception e){runOnUiThread(()->{status.setText("Errore: "+e.getMessage());btn.setEnabled(true);});}}).start();
  }
 }
