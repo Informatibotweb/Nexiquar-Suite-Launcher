@@ -1,20 +1,26 @@
-# Nexiquar Suite Launcher
+# Nexiquar Store
 
-Launcher nativo per **Linux, Android e Windows** con tutte le app Nexiquar Cloud / suite NX.
+Store nativo in **stile Apple App Store** per **Linux, Android e Windows** con tutte le app Nexiquar Cloud / suite NX. È l'evoluzione del Nexiquar Suite Launcher (stesso package id Android `app.nexiquar.suite`, aggiornamento in place dalla 1.1.5).
+
+## Interfaccia
+- **Desktop**: sidebar sinistra con ricerca e sezioni **Scopri / Categorie / Aggiornamenti**; liste di app con icona, nome, sottotitolo e pillola **Ottieni/Apri**; dettaglio app con icona grande, pulsante **Ottieni** blu, valutazioni, classificazione 4+, categoria, sviluppatore, lingua, dimensioni, anteprime e descrizione.
+- **Android**: tab in basso **Scopri / Categorie / Aggiornamenti / Cerca**, liste stile iOS e stesso dettaglio app.
+- Categorie: Produttività, AI, Social, Media, Giochi, Utility. Ogni app ha categoria, descrizione lunga, valutazione e dimensione stimata.
 
 ## App nel catalogo
-- Nexiquar Drive, NexiWord, NexiDeck, NexiGrid, NexiPDF, Quar AI: **Installa / Aggiorna / Apri** da GitHub Releases (`Informatibotweb/*`, Quar AI da `Informatibotweb/Quar-AI-App`), pacchetto giusto per piattaforma (Linux `.deb`, Windows zip, Android APK Mini/Drive/Quar). Se l'app nativa non è installata, Apri usa il sito web come fallback.
-- NexiAgent, Orbli, LinkLoopChat: apertura web. NexiCloud web non è nel catalogo: è duplicato dalle app installabili Drive/NexiOffice.
+- Nexiquar Drive, NexiWord, NexiDeck, NexiGrid, NexiPDF, Quar AI: **Ottieni / Aggiorna / Apri** da GitHub Releases (`Informatibotweb/*`, Quar AI da `Informatibotweb/Quar-AI-App`), pacchetto giusto per piattaforma (Linux `.deb`, Windows zip, Android APK Mini/Drive/Quar). Se l'app nativa non è installata, Apri usa il sito web come fallback.
+- NexiAgent, Orbli, LinkLoopChat, Nexiquar TV, NexiMusic, NexiMaps, NexiMeet, NexiWeather, NexiDev, NexiDocs: app web installabili da `Informatibotweb/Nexiquar-Web-Apps` + apertura web. NexiCloud web non è nel catalogo: è duplicato dalle app installabili Drive/NexiOffice.
 - Nexibot: installazione launcher gioco da GitHub + sito.
 
 ## Funzioni
-- Loghi Liquid Glass senza sfondo nero, UI vetro su gradiente viola/ciano.
+- Loghi Liquid Glass senza sfondo nero, interfaccia chiara stile App Store.
 - Controllo ultima release GitHub, download pacchetto piattaforma, apertura installer (Linux `.deb`, Windows estrazione+avvio, Android installer di sistema con consenso).
-- Versione installata ricordata, pulsante Aggiorna; auto-aggiornamento del Launcher stesso.
-- Desktop Java Swing con runtime Temurin incluso (Linux `.deb` con icona nel menu + tar.gz con `install.sh`; Windows zip con `.bat`). Android Activity nativa, nessun WebView.
+- Versione installata ricordata, sezione Aggiornamenti; auto-aggiornamento dello Store stesso.
+- Auto-update compatibile col vecchio nome: il pattern accetta sia `Nexiquar-Store-*` sia `Nexiquar-Suite-Launcher-*`, e ogni release include alias con entrambi i nomi (più alias senza versione per il fallback `releases/latest/download/Nexiquar-Store-*`), così chi aggiorna dalla 1.1.5 trova il pacchetto.
+- Desktop Java Swing con runtime Temurin incluso (Linux `.deb` con icona nel menu + tar.gz con `install.sh`; Windows zip con `Nexiquar-Store.bat`). Android Activity nativa, nessun WebView.
 
 ## Build
 ```sh
 python3 tools/build.py
 ```
-Pacchetti in `~/workspace/your_files/nexiquar-suite-launcher/`.
+Pacchetti `Nexiquar-Store-<versione>-*` (più alias di compatibilità) in `~/workspace/your_files/nexiquar-store/`.
