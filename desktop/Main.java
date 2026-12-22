@@ -1,7 +1,7 @@
 package app.nexiquar.suite;
 import javax.swing.*; import java.awt.*; import java.awt.event.*; import java.io.*; import java.net.*; import java.nio.file.*; import java.security.MessageDigest; import java.util.*; import java.util.List; import java.util.regex.*;
 public class Main {
- static final String VERSION="1.1.1";
+ static final String VERSION="1.1.2";
  record App(String name,String desc,String icon,String repo,String androidPkg,String linuxCmd,String web,String linuxPat,String winPat,String apkPat){}
  static final List<App> APPS=List.of(
   new App("Nexiquar Drive","File cifrati NexiCloud","drive","Nexiquar-Drive-App","app.nexiquar.drive","nexiquar-drive","https://nexicloud.netlify.app/drive",".*Linux.*\\.deb",".*Windows.*\\.zip",".*Android\\.apk"),
@@ -42,7 +42,7 @@ public class Main {
   JScrollPane sp=new JScrollPane(grid); sp.setOpaque(false); sp.getViewport().setOpaque(false); sp.setBorder(null); root.add(sp,BorderLayout.CENTER);
   JPanel bottom=new JPanel(new BorderLayout()); bottom.setOpaque(false);
   status.setForeground(Color.WHITE); bottom.add(status,BorderLayout.CENTER);
-  JButton upd=new JButton("⬆ Aggiorna Launcher"); upd.addActionListener(e->install(new App("Launcher","","launcher","Nexiquar-Suite-Launcher","","","", ".*Linux.*\\.deb",".*Windows.*\\.zip",".*Android\\.apk"),upd));
+  JButton upd=new JButton("⬆ Aggiorna Launcher"); upd.addActionListener(e->install(new App("Launcher","","launcher","Nexiquar-Suite-Launcher","","","", "Nexiquar-Suite-Launcher-[0-9.]+-Linux-x64\\.deb","Nexiquar-Suite-Launcher-[0-9.]+-Windows-x64\\.zip","Nexiquar-Suite-Launcher-[0-9.]+-Android\\.apk"),upd));
   bottom.add(upd,BorderLayout.EAST); root.add(bottom,BorderLayout.SOUTH);
   f.setContentPane(root); f.setVisible(true);
  }
@@ -67,18 +67,22 @@ public class Main {
  static void install(App app,JButton btn){
   btn.setEnabled(false); status.setText("Controllo GitHub "+app.name()+"…");
   new Thread(()->{try{
-   String json=http("https://api.github.com/repos/Informatibotweb/"+app.repo()+"/releases/latest");
-   String tag=match(json,"\"tag_name\"\\s*:\\s*\"([^\"]+)\"");
-   String pat=win?app.winPat():app.linuxPat();
-   // parse assets blocks
-   Matcher m=Pattern.compile("\"name\"\\s*:\\s*\"([^\"]+)\".*?\"browser_download_url\"\\s*:\\s*\"([^\"]+)\"",Pattern.DOTALL).matcher(json);
-   String name=null,url=null; while(m.find()){if(m.group(1).matches(pat)){name=m.group(1);url=m.group(2); if(name.contains("Mini-1.2")||!name.contains("Mini-1.1")) break;}}
-   if(url==null) throw new IOException("Pacchetto non trovato per questa piattaforma");
+   String pat=win?app.winPat():app.linuxPat(); String tag="",name=null,url=null;
+   try{
+    String json=http("https://api.github.com/repos/Informatibotweb/"+app.repo()+"/releases/latest");
+    tag=match(json,"\"tag_name\"\\s*:\\s*\"([^\"]+)\"");
+    // Filename comes from the asset URL itself: pairing release "name" with
+    // the first download URL skipped the first asset (APK/pacchetto non trovato).
+    Matcher m=Pattern.compile("\"browser_download_url\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    while(m.find()){String u=m.group(1).replace("\\/","/");String n=URLDecoder.decode(u.substring(u.lastIndexOf('/')+1),"UTF-8");if(n.matches(pat)){name=n;url=u;if(name.contains("Mini-1.2")||!name.contains("Mini-1.1"))break;}}
+   }catch(Exception ignored){}
+   if(url==null&&app.repo().equals("Nexiquar-Suite-Launcher")){name=win?"Nexiquar-Suite-Launcher-Windows-x64.zip":"Nexiquar-Suite-Launcher-Linux-x64.deb";url="https://github.com/Informatibotweb/Nexiquar-Suite-Launcher/releases/latest/download/"+name;tag="latest";}
+   if(url==null) throw new IOException("Pacchetto non trovato per questa piattaforma in "+app.repo());
    Path out=dir.resolve(name); status.setText("Scarico "+name+"…");
    HttpURLConnection c=(HttpURLConnection)URI.create(url).toURL().openConnection(); c.setRequestProperty("User-Agent","NexiquarSuite/"+VERSION);
    try(var in=c.getInputStream(); var o=Files.newOutputStream(out)){in.transferTo(o);}
-   state.setProperty(app.name(),tag); save();
-   SwingUtilities.invokeLater(()->{status.setText("Scaricata "+app.name()+" "+tag+" — apro installer"); btn.setText("Aggiorna"); btn.setEnabled(true);});
+   final String ftag=tag; state.setProperty(app.name(),ftag); save();
+   SwingUtilities.invokeLater(()->{status.setText("Scaricata "+app.name()+" "+ftag+" — apro installer"); btn.setText("Aggiorna"); btn.setEnabled(true);});
    if(win && name.endsWith(".zip")){Path dest=dir.resolve(app.name().replace(" ","")); Files.createDirectories(dest); try(var z=new java.util.zip.ZipFile(out.toFile())){var en=z.entries(); while(en.hasMoreElements()){var e=en.nextElement(); Path t=dest.resolve(e.getName()).normalize(); if(!t.startsWith(dest))continue; if(e.isDirectory())Files.createDirectories(t); else {Files.createDirectories(t.getParent()); try(var in=z.getInputStream(e)){Files.copy(in,t,StandardCopyOption.REPLACE_EXISTING);}}}}
      Files.walk(dest).filter(p->p.getFileName().toString().toLowerCase().endsWith(".bat")||p.getFileName().toString().toLowerCase().endsWith(".exe")).findFirst().ifPresent(p->{try{new ProcessBuilder("cmd","/c","start","",p.toString()).directory(p.getParent().toFile()).start();}catch(Exception ignored){}});
    } else {
