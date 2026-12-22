@@ -1,7 +1,7 @@
 package app.nexiquar.suite;
 import javax.swing.*; import java.awt.*; import java.awt.event.*; import java.io.*; import java.net.*; import java.nio.file.*; import java.security.MessageDigest; import java.util.*; import java.util.List; import java.util.regex.*;
 public class Main {
- static final String VERSION="1.0.1";
+ static final String VERSION="1.1.0";
  record App(String name,String desc,String icon,String repo,String androidPkg,String linuxCmd,String web,String linuxPat,String winPat,String apkPat){}
  static final List<App> APPS=List.of(
   new App("Nexiquar Drive","File cifrati NexiCloud","drive","Nexiquar-Drive-App","app.nexiquar.drive","nexiquar-drive","https://nexicloud.netlify.app/drive",".*Linux.*\\.deb",".*Windows.*\\.zip",".*Android\\.apk"),
@@ -9,10 +9,18 @@ public class Main {
   new App("NexiDeck","Presentazioni NexiOffice","nexideck","NexiDeck","app.nexiquar.nexideck.mini","nexideck","https://nexicloud.netlify.app/nexioffice.html",".*\\.deb",".*Windows.*\\.zip",".*Mini.*Android\\.apk"),
   new App("NexiGrid","Fogli NexiOffice","nexigrid","NexiGrid","app.nexiquar.nexigrid.mini","nexigrid","https://nexicloud.netlify.app/nexioffice.html",".*\\.deb",".*Windows.*\\.zip",".*Mini.*Android\\.apk"),
   new App("NexiPDF","PDF NexiOffice","nexipdf","NexiPDF","app.nexiquar.nexipdf.mini","nexipdf","https://nexicloud.netlify.app/nexioffice.html",".*\\.deb",".*Windows.*\\.zip",".*Mini.*Android\\.apk"),
-  new App("Quar AI","AI Nexiquar + NexiAgent","quar","","","","https://quar-ai.netlify.app","","",""),
-  new App("NexiAgent","AI ufficiale Nexiquar","agent","","","","https://nexiagent-chat.netlify.app","","",""),
-  new App("Orbli","Social Nexiquar","orbli","","","","https://orbli.netlify.app","","",""),
-  new App("LinkLoopChat","Chat Nexiquar","linkloop","","","","https://linkloopchat.netlify.app","","",""),
+  new App("Quar AI","AI Nexiquar + NexiAgent","quar","Quar-AI-App","app.nexiquar.quar","quar-ai","https://quar-ai.netlify.app",".*\\.deb",".*Windows.*\\.zip",".*Android\\.apk"),
+  new App("NexiAgent","AI ufficiale Nexiquar","agent","Nexiquar-Web-Apps","app.nexiquar.agentweb","nexiquar-nexiagent","https://nexiagent-chat.netlify.app",".*Web-Apps.*Linux.*\\.deb",".*Web-Apps.*Windows.*\\.zip","NexiAgent-.*Android\\.apk"),
+  new App("Orbli","Social Nexiquar","orbli","Nexiquar-Web-Apps","app.nexiquar.orbli","nexiquar-orbli","https://orbli.netlify.app",".*Web-Apps.*Linux.*\\.deb",".*Web-Apps.*Windows.*\\.zip","Orbli-.*Android\\.apk"),
+  new App("LinkLoopChat","Chat Nexiquar","linkloop","Nexiquar-Web-Apps","app.nexiquar.linkloop","nexiquar-linkloop","https://linkloopchat.netlify.app",".*Web-Apps.*Linux.*\\.deb",".*Web-Apps.*Windows.*\\.zip","LinkLoopChat-.*Android\\.apk"),
+  new App("Nexiquar TV","TV e video Nexiquar","tv","Nexiquar-Web-Apps","app.nexiquar.tv","nexiquar-tv","https://nexicloud.netlify.app/tv/",".*Web-Apps.*Linux.*\\.deb",".*Web-Apps.*Windows.*\\.zip","NexiquarTV-.*Android\\.apk"),
+  new App("NexiMusic","Musica Nexiquar","music","Nexiquar-Web-Apps","app.nexiquar.music","nexiquar-music","https://nexicloud.netlify.app/music/",".*Web-Apps.*Linux.*\\.deb",".*Web-Apps.*Windows.*\\.zip","NexiMusic-.*Android\\.apk"),
+  new App("NexiMail","Email Nexiquar","mail","Nexiquar-Web-Apps","app.nexiquar.mail","nexiquar-mail","https://nexicloud.netlify.app/mail/",".*Web-Apps.*Linux.*\\.deb",".*Web-Apps.*Windows.*\\.zip","NexiMail-.*Android\\.apk"),
+  new App("NexiMaps","Mappe Nexiquar","maps","Nexiquar-Web-Apps","app.nexiquar.maps","nexiquar-maps","https://nexicloud.netlify.app/maps/",".*Web-Apps.*Linux.*\\.deb",".*Web-Apps.*Windows.*\\.zip","NexiMaps-.*Android\\.apk"),
+  new App("NexiMeet","Videochiamate Nexiquar","meet","Nexiquar-Web-Apps","app.nexiquar.meet","nexiquar-meet","https://nexicloud.netlify.app/meet/",".*Web-Apps.*Linux.*\\.deb",".*Web-Apps.*Windows.*\\.zip","NexiMeet-.*Android\\.apk"),
+  new App("NexiWeather","Meteo Nexiquar","weather","Nexiquar-Web-Apps","app.nexiquar.weather","nexiquar-weather","https://nexicloud.netlify.app/weather/",".*Web-Apps.*Linux.*\\.deb",".*Web-Apps.*Windows.*\\.zip","NexiWeather-.*Android\\.apk"),
+  new App("NexiDev","Sviluppo Nexiquar","dev","Nexiquar-Web-Apps","app.nexiquar.dev","nexiquar-dev","https://nexicloud.netlify.app/apps/dev/",".*Web-Apps.*Linux.*\\.deb",".*Web-Apps.*Windows.*\\.zip","NexiDev-.*Android\\.apk"),
+  new App("NexiDocs","Documenti Nexiquar","docs","Nexiquar-Web-Apps","app.nexiquar.docs","nexiquar-docs","https://nexicloud.netlify.app/docs/",".*Web-Apps.*Linux.*\\.deb",".*Web-Apps.*Windows.*\\.zip","NexiDocs-.*Android\\.apk"),
   new App("Nexibot","Caccia alle Orbite","nexibot","Nexiquar-Launcher","app.nexiquar.launcher","nexiquar-launcher","https://nexibot-game.netlify.app",".*Linux.*",".*Windows.*\\.zip",".*Android\\.apk")
  );
  static boolean win=System.getProperty("os.name").toLowerCase().contains("win");
