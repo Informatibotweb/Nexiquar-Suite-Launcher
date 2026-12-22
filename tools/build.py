@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Nexiquar Store (ex Nexiquar Suite Launcher) 1.2.0.
+"""Build Nexiquar Store (ex Nexiquar Suite Launcher) 1.4.0.
 
 Pacchetti: Nexiquar-Store-<versione>-{Android.apk,Linux-x64.deb,Linux-x64.tar.gz,Windows-x64.zip}
 Alias pubblicati nella stessa release, per l'auto-aggiornamento:
@@ -13,7 +13,7 @@ Package id Android (app.nexiquar.suite) e nome pacchetto .deb
 import os,pathlib,shutil,subprocess,tarfile,zipfile,hashlib
 from PIL import Image
 ROOT=pathlib.Path(__file__).resolve().parent.parent; WS=ROOT.parent
-OUT=WS/'your_files'/'nexiquar-store'; BUILD=ROOT/'build'; VERSION='1.2.0'; VERSION_CODE='10'
+OUT=WS/'your_files'/'nexiquar-store'; BUILD=ROOT/'build'; VERSION='1.4.0'; VERSION_CODE='12'
 JDK=pathlib.Path.home()/'tools'/'jdk17'/'bin'; SDK=pathlib.Path.home()/'tools'/'android-sdk'; BT=SDK/'build-tools'/'35.0.0'; AJ=SDK/'platforms'/'android-35'/'android.jar'
 def run(c):
  print('+',' '.join(map(str,c))); env=dict(os.environ);env['JAVA_HOME']=str(JDK.parent);env['PATH']=str(JDK)+os.pathsep+env.get('PATH','')
