@@ -10,7 +10,6 @@ public class MainActivity extends Activity {
   new App("NexiGrid Mini","Fogli","nexigrid","NexiGrid","app.nexiquar.nexigrid.mini","https://nexicloud.netlify.app/nexioffice.html",".*Mini.*Android\\.apk"),
   new App("NexiPDF Mini","PDF","nexipdf","NexiPDF","app.nexiquar.nexipdf.mini","https://nexicloud.netlify.app/nexioffice.html",".*Mini.*Android\\.apk"),
   new App("Quar AI","AI Nexiquar","quar","","","https://quar-ai.netlify.app",""),
-  new App("NexiCloud","Suite cloud","cloud","","","https://nexicloud.netlify.app",""),
   new App("NexiAgent","AI ufficiale","agent","","","https://nexiagent-chat.netlify.app",""),
   new App("Orbli","Social","orbli","","","https://orbli.netlify.app",""),
   new App("LinkLoopChat","Chat","linkloop","","","https://linkloopchat.netlify.app",""),
@@ -45,7 +44,7 @@ public class MainActivity extends Activity {
   if(!a.pkg().isEmpty()){Intent i=getPackageManager().getLaunchIntentForPackage(a.pkg());if(i!=null){startActivity(i);return;}}
   startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(a.web())));
  }
- String http(String url)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.0.0");try(var in=c.getInputStream()){return new String(in.readAllBytes());}}
+ String http(String url)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.0.1");try(var in=c.getInputStream()){return new String(in.readAllBytes());}}
  void install(App a,Button btn){btn.setEnabled(false);status.setText("Controllo GitHub "+a.name()+"…");
   new Thread(()->{try{
    String json=http("https://api.github.com/repos/Informatibotweb/"+a.repo()+"/releases/latest");
@@ -56,7 +55,7 @@ public class MainActivity extends Activity {
    File out=new File(getExternalFilesDir(null),name);
    final String fname=name;
    runOnUiThread(()->status.setText("Scarico "+fname+"…"));
-   HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.0.0");
+   HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestProperty("User-Agent","NexiquarSuite/1.0.1");
    try(var in=c.getInputStream();var o=new FileOutputStream(out)){in.transferTo(o);}
    prefs.edit().putString(a.name(),tag).apply();
    Uri uri=Uri.parse("content://app.nexiquar.suite.files/"+Uri.encode(name));
