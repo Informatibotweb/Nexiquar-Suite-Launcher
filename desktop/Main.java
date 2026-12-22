@@ -1,7 +1,7 @@
 package app.nexiquar.suite;
 import javax.swing.*; import java.awt.*; import java.awt.event.*; import java.io.*; import java.net.*; import java.nio.file.*; import java.security.MessageDigest; import java.util.*; import java.util.List; import java.util.regex.*;
 public class Main {
- static final String VERSION="1.0.0";
+ static final String VERSION="1.0.1";
  record App(String name,String desc,String icon,String repo,String androidPkg,String linuxCmd,String web,String linuxPat,String winPat,String apkPat){}
  static final List<App> APPS=List.of(
   new App("Nexiquar Drive","File cifrati NexiCloud","drive","Nexiquar-Drive-App","app.nexiquar.drive","nexiquar-drive","https://nexicloud.netlify.app/drive",".*Linux.*\\.deb",".*Windows.*\\.zip",".*Android\\.apk"),
@@ -10,7 +10,6 @@ public class Main {
   new App("NexiGrid","Fogli NexiOffice","nexigrid","NexiGrid","app.nexiquar.nexigrid.mini","nexigrid","https://nexicloud.netlify.app/nexioffice.html",".*\\.deb",".*Windows.*\\.zip",".*Mini.*Android\\.apk"),
   new App("NexiPDF","PDF NexiOffice","nexipdf","NexiPDF","app.nexiquar.nexipdf.mini","nexipdf","https://nexicloud.netlify.app/nexioffice.html",".*\\.deb",".*Windows.*\\.zip",".*Mini.*Android\\.apk"),
   new App("Quar AI","AI Nexiquar + NexiAgent","quar","","","","https://quar-ai.netlify.app","","",""),
-  new App("NexiCloud","Suite cloud Nexiquar","cloud","","","","https://nexicloud.netlify.app","","",""),
   new App("NexiAgent","AI ufficiale Nexiquar","agent","","","","https://nexiagent-chat.netlify.app","","",""),
   new App("Orbli","Social Nexiquar","orbli","","","","https://orbli.netlify.app","","",""),
   new App("LinkLoopChat","Chat Nexiquar","linkloop","","","","https://linkloopchat.netlify.app","","",""),
