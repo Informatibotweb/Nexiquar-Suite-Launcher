@@ -2,7 +2,7 @@
 import os,pathlib,shutil,subprocess,tarfile,zipfile,hashlib
 from PIL import Image
 ROOT=pathlib.Path(__file__).resolve().parent.parent; WS=ROOT.parent
-OUT=WS/'your_files'/'nexiquar-suite-launcher'; BUILD=ROOT/'build'; VERSION='1.1.2'
+OUT=WS/'your_files'/'nexiquar-suite-launcher'; BUILD=ROOT/'build'; VERSION='1.1.3'
 JDK=pathlib.Path.home()/'tools'/'jdk17'/'bin'; SDK=pathlib.Path.home()/'tools'/'android-sdk'; BT=SDK/'build-tools'/'35.0.0'; AJ=SDK/'platforms'/'android-35'/'android.jar'
 def run(c):
  print('+',' '.join(map(str,c))); env=dict(os.environ);env['JAVA_HOME']=str(JDK.parent);env['PATH']=str(JDK)+os.pathsep+env.get('PATH','')
@@ -69,7 +69,7 @@ def main():
 <provider android:name="app.nexiquar.suite.FileProvider" android:authorities="app.nexiquar.suite.files" android:exported="false" android:grantUriPermissions="true"/>
 </application></manifest>''')
  run([BT/'aapt2','compile','--dir',res,'-o',out/'res.zip'])
- unsigned=out/'unsigned.apk';run([BT/'aapt2','link','-o',unsigned,'-I',AJ,'--manifest',manifest,'--min-sdk-version','26','--target-sdk-version','35','--version-code','6','--version-name',VERSION,out/'res.zip'])
+ unsigned=out/'unsigned.apk';run([BT/'aapt2','link','-o',unsigned,'-I',AJ,'--manifest',manifest,'--min-sdk-version','26','--target-sdk-version','35','--version-code','7','--version-name',VERSION,out/'res.zip'])
  with zipfile.ZipFile(unsigned,'a',zipfile.ZIP_DEFLATED) as z:
   z.write(out/'classes.dex','classes.dex')
   for p in sorted((ROOT/'assets').glob('*.png')):z.write(p,'assets/'+p.name)
